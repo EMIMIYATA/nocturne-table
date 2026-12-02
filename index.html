@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NOCTURNE TABLE | 夜だけ開く名店のキッチンで、特別な学びを</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{colors:{obsidian:'#14110F',espresso:'#231D1A',mocha:'#2E2622',cream:'#F5F2EB',gold:'#C8A97E',amberRust:'#A66E38'},fontFamily:{serifJp:['"Noto Serif JP"','serif'],serifEn:['"Cormorant Garamond"','serif'],script:['"Great Vibes"','cursive']}}}}
+</script>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background-color:#14110F;color:#F5F2EB;font-family:"Noto Serif JP",serif;-webkit-font-smoothing:antialiased}
+.gold-border{border:1px solid rgba(200,169,126,.25)}
+.gold-border-strong{border:1px solid rgba(200,169,126,.55)}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#14110F}
+::-webkit-scrollbar-thumb{background:#3D332D;border-radius:3px}
+.fade-in{animation:fadeIn .35s ease-out forwards}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold selection:text-obsidian">
+
+<div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm bg-espresso gold-border-strong text-cream px-5 py-4 rounded-xl shadow-2xl transition-all duration-300">
+<div class="flex items-start gap-3"><span class="text-gold text-lg mt-0.5">✦</span><div>
+<p id="toast-title" class="text-sm font-semibold text-gold tracking-wider"></p>
+<p id="toast-message" class="text-xs text-cream/85 mt-1 leading-relaxed"></p></div></div>
+</div>
+
+<header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b border-gold/20">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div class="flex items-center justify-between">
+<a href="#" onclick="switchRole('guest');return false;" class="group">
+<span class="block font-serifEn text-2xl sm:text-3xl tracking-[0.18em] text-cream group-hover:text-gold transition">NOCTURNE TABLE</span>
+<span class="block text-[10px] tracking-[0.25em] text-gold/80 mt-0.5">夜の名店を、昼の学びの舞台へ</span>
+</a>
+<span class="md:hidden text-[11px] px-2.5 py-1 rounded-full bg-espresso gold-border text-gold">プロトタイプ</span>
+</div>
+<nav class="grid grid-cols-3 md:flex bg-espresso/90 p-1 rounded-xl gold-border" aria-label="ユーザー視点切り替え">
+<button onclick="switchRole('guest')" id="tab-guest" class="role-tab md:flex-none sm:whitespace-nowrap px-2 sm:px-4 py-2 rounded-lg text-[11px] sm:text-sm tracking-wider transition-all bg-gold text-obsidian font-semibold">1. レッスンを探す <span class="text-[10px] opacity-80 block sm:inline">（お客様）</span></button>
+<button onclick="switchRole('instructor')" id="tab-instructor" class="role-tab md:flex-none sm:whitespace-nowrap px-2 sm:px-4 py-2 rounded-lg text-[11px] sm:text-sm tracking-wider transition-all text-cream/75 hover:text-cream">2. 提携レストラン一覧 <span class="text-[10px] opacity-80 block sm:inline">（講師）</span></button>
+<button onclick="switchRole('owner')" id="tab-owner" class="role-tab md:flex-none sm:whitespace-nowrap px-2 sm:px-4 py-2 rounded-lg text-[11px] sm:text-sm tracking-wider transition-all text-cream/75 hover:text-cream">3. 掲載・SNS告知作成 <span class="text-[10px] opacity-80 block sm:inline">（店舗・講師）</span></button>
+</nav>
+</div>
+</header>
+
+<main class="flex-grow">
+
+<!-- VIEW 1 -->
+<section id="view-guest" class="fade-in">
+<div class="relative overflow-hidden border-b border-gold/20 bg-gradient-to-b from-espresso via-obsidian to-obsidian">
+<div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image:radial-gradient(circle at 75% 30%,#A66E38 0%,transparent 45%),radial-gradient(circle at 20% 80%,#3E2B20 0%,transparent 50%);"></div>
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-20 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<div class="lg:col-span-7 space-y-6">
+<p class="font-script text-3xl sm:text-4xl text-gold">Special Daytime Atelier</p>
+<h1 class="text-2xl sm:text-4xl lg:text-[40px] font-light leading-[1.45] tracking-wider text-cream">夜だけ開く名店のキッチンで、<br class="hidden sm:inline">特別な学びを。</h1>
+<p class="text-sm sm:text-base text-cream/75 leading-loose max-w-xl">普段は夜のディナータイムしか扉を開かない居酒屋・隠れ家ビストロ・ワインバーの厨房を、昼間だけ特別に開放。プロの設備と洗練された空間で、料理・米粉パン・季節の菓子・ワイン講座を体験できます。</p>
+<div class="bg-espresso/90 p-4 rounded-2xl gold-border shadow-xl space-y-3 sm:space-y-0 sm:flex sm:items-center sm:gap-3">
+<div class="flex-1"><label class="block text-[10px] text-gold tracking-widest mb-1">エリア</label>
+<select id="filter-area" onchange="filterLessons()" class="w-full bg-obsidian text-cream text-sm px-3 py-2.5 rounded-lg gold-border focus:outline-none focus:border-gold">
+<option value="all">すべてのエリア（都内）</option><option value="恵比寿">恵比寿</option><option value="神楽坂">神楽坂</option><option value="代官山">代官山</option></select></div>
+<div class="flex-1"><label class="block text-[10px] text-gold tracking-widest mb-1">ジャンル</label>
+<select id="filter-genre" onchange="filterLessons()" class="w-full bg-obsidian text-cream text-sm px-3 py-2.5 rounded-lg gold-border focus:outline-none focus:border-gold">
+<option value="all">すべての講座</option><option value="米粉パン・スイーツ">米粉パン・スイーツ</option><option value="ワイン・ペアリング">ワイン・ペアリング</option><option value="季節の料理">季節の料理</option></select></div>
+<div class="sm:pt-4"><button onclick="filterLessons()" class="w-full sm:w-auto px-6 py-2.5 bg-gold hover:bg-gold/90 text-obsidian font-semibold text-sm rounded-lg transition tracking-wider">講座を絞り込む</button></div>
+</div>
+</div>
+<div class="lg:col-span-5 flex justify-center">
+<div class="w-full max-w-sm aspect-[4/5] rounded-2xl bg-[#1A1412] gold-border-strong p-6 flex flex-col justify-between relative overflow-hidden shadow-2xl">
+<svg viewBox="0 0 320 380" class="absolute inset-0 w-full h-full object-cover opacity-85" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="plateGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#262626"/><stop offset="85%" stop-color="#141414"/><stop offset="100%" stop-color="#0A0A0A"/></radialGradient>
+<linearGradient id="pumpkinGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#D98A2B"/><stop offset="100%" stop-color="#9E5418"/></linearGradient></defs>
+<rect width="320" height="380" fill="#241711"/>
+<path d="M0 60 Q160 50 320 65 M0 150 Q160 165 320 145 M0 270 Q160 260 320 280" stroke="#170E0A" stroke-width="3" fill="none" opacity="0.6"/>
+<circle cx="135" cy="145" r="105" fill="url(#plateGrad)" stroke="#333" stroke-width="1.5"/>
+<circle cx="135" cy="145" r="82" fill="none" stroke="#2B2B2B" stroke-width="1"/>
+<path d="M125 75 L195 140 L105 185 Z" fill="url(#pumpkinGrad)"/>
+<path d="M125 75 Q165 100 195 140 L203 133 Q170 90 132 68 Z" fill="#C68B49"/>
+<path d="M125 112 C115 112, 112 132, 130 135 C148 138, 162 130, 152 118 C145 110, 135 112, 125 112 Z" fill="#FAF7F2"/>
+<path d="M250 110 Q285 95 295 130 Q265 145 250 110 Z" fill="#7D4E2D" opacity="0.85"/>
+<path d="M85 315 Q110 295 125 325 Q98 338 85 315 Z" fill="#B58938" opacity="0.8"/>
+</svg>
+<div class="relative z-10 text-right"><span class="inline-block text-[10px] tracking-[0.2em] uppercase px-3 py-1 rounded-full bg-obsidian/80 text-gold gold-border">Featured Lesson</span></div>
+<div class="relative z-10 text-center bg-gradient-to-t from-obsidian via-obsidian/85 to-transparent pt-12 pb-2 -mx-6 px-6">
+<p class="font-script text-4xl text-cream drop-shadow">Autumn Atelier</p>
+<p class="font-serifEn text-lg tracking-[0.25em] text-gold mt-1">SEASONAL RECIPE</p>
+<p class="text-sm text-cream mt-3 leading-relaxed">隠れ家ビストロの厨房で作る<br>かぼちゃと国産米粉の秋タルト</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-2">
+<div><span class="font-serifEn text-gold tracking-[0.2em] text-sm uppercase">Upcoming Classes</span>
+<h2 class="text-xl sm:text-2xl font-normal tracking-wider mt-1">現在募集中の昼間レッスン</h2></div>
+<p id="lesson-count" class="text-xs text-cream/65"></p>
+</div>
+<div id="lessons-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+</div>
+</section>
+
+<!-- VIEW 2 -->
+<section id="view-instructor" class="hidden fade-in max-w-6xl mx-auto px-4 sm:px-6 py-12">
+<div class="mb-10 border-b border-gold/20 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="font-serifEn text-gold tracking-[0.2em] text-sm uppercase">For Instructors &amp; Sommeliers</span>
+<h2 class="text-2xl sm:text-3xl font-normal tracking-wider mt-1">教室を開催できる提携レストラン一覧</h2>
+<p class="text-xs sm:text-sm text-cream/70 mt-2">居酒屋・ビストロ・ワインバーなど、夜営業のみの飲食店のアイドルタイム（10:00〜16:00等）を借りて、あなたの料理・お菓子・米粉パン・ワイン教室を開催できます。</p>
+</div>
+<div class="bg-espresso px-4 py-2.5 rounded-xl gold-border text-xs text-gold">✦ 集客ページ自動作成＆事前決済システム完備</div>
+</div>
+
+<!-- ご利用の流れ（追加） -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+<div class="bg-espresso rounded-2xl gold-border p-5"><span class="font-serifEn text-gold text-lg">01</span><p class="text-sm text-cream mt-1">店舗を選んでリクエスト</p><p class="text-[11px] text-cream/60 mt-1 leading-relaxed">希望日・時間帯・使用設備を送信します。</p></div>
+<div class="bg-espresso rounded-2xl gold-border p-5"><span class="font-serifEn text-gold text-lg">02</span><p class="text-sm text-cream mt-1">オーナーが承認</p><p class="text-[11px] text-cream/60 mt-1 leading-relaxed">条件・場所代を確認し、日程が確定します。</p></div>
+<div class="bg-espresso rounded-2xl gold-border p-5"><span class="font-serifEn text-gold text-lg">03</span><p class="text-sm text-cream mt-1">募集ページ公開・開催</p><p class="text-[11px] text-cream/60 mt-1 leading-relaxed">告知カードを作成して集客、当日は鍵の受け渡し。</p></div>
+</div>
+
+<!-- 店舗登録導線（追加） -->
+<div class="bg-obsidian/70 gold-border rounded-2xl p-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<p class="text-xs sm:text-sm text-cream/80 leading-relaxed">夜だけ営業のお店のオーナー様へ。昼間の空き時間を貸し出して、新しい収益とお客様との出会いを。</p>
+<button onclick="openVenueModal()" class="shrink-0 px-5 py-2.5 bg-gold hover:bg-gold/90 text-obsidian font-semibold text-xs rounded-lg transition tracking-wider">場所を貸したい店舗はこちら</button>
+</div>
+
+<div id="restaurants-list" class="space-y-6"></div>
+
+<!-- 利用上のご注意（追加） -->
+<div class="mt-8 bg-espresso rounded-2xl gold-border p-5 sm:p-6">
+<h3 class="text-sm text-gold mb-2">✦ ご利用前にご確認ください</h3>
+<ul class="text-xs text-cream/75 leading-loose list-disc pl-5 space-y-1">
+<li>食品を提供・販売する場合は、保健所の営業許可・届出が必要になることがあります。事前に管轄の保健所へご確認ください。</li>
+<li>講師様は賠償責任保険（損害保険）への加入をおすすめします。</li>
+<li>使用後の清掃・器具の洗浄、備品の破損時の対応は事前に店舗と取り決めてください。</li>
+<li>キャンセル規定（例：3日前まで無料）は、募集ページに明記してください。</li>
+</ul>
+</div>
+</section>
+
+<!-- VIEW 3 -->
+<section id="view-owner" class="hidden fade-in max-w-6xl mx-auto px-4 sm:px-6 py-12">
+<div class="mb-8">
+<span class="font-serifEn text-gold tracking-[0.2em] text-sm uppercase">Partner Studio</span>
+<h2 class="text-2xl sm:text-3xl font-normal tracking-wider mt-1">新規レッスン募集・Instagram告知カード作成</h2>
+<p class="text-xs sm:text-sm text-cream/70 mt-2">開催するレッスン内容を入力すると、サイトへの掲載と同時にInstagram投稿用のシックな告知画像プレビューが自動生成されます。</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<form onsubmit="publishNewLesson(event)" class="lg:col-span-7 bg-espresso p-6 sm:p-8 rounded-2xl gold-border space-y-5">
+<h3 class="text-lg font-normal text-gold border-b border-gold/20 pb-3">レッスン募集情報の入力</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div><label class="block text-xs text-cream/80 mb-1.5">開催レストラン（提携店）</label>
+<select id="form-venue" oninput="updateLivePreview()" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></select></div>
+<div><label class="block text-xs text-cream/80 mb-1.5">ジャンル</label>
+<select id="form-genre" oninput="updateLivePreview()" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold">
+<option value="米粉パン・スイーツ">米粉パン・スイーツ</option><option value="ワイン・ペアリング">ワイン・ペアリング</option><option value="季節の料理">季節の料理</option></select></div>
+</div>
+<div><label class="block text-xs text-cream/80 mb-1.5">レッスンタイトル</label>
+<input type="text" id="form-title" value="自宅で楽しむ かぼちゃと米粉の秋ケーキ" oninput="updateLivePreview()" required class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div><label class="block text-xs text-cream/80 mb-1.5">英語サブタイトル（画像装飾用）</label>
+<input type="text" id="form-en-sub" value="AUTUMN RECIPE" oninput="updateLivePreview()" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></div>
+<div><label class="block text-xs text-cream/80 mb-1.5">講師名 / 肩書き</label>
+<input type="text" id="form-instructor" value="白石 栞（米粉パティシエ）" oninput="updateLivePreview()" required class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div><label class="block text-xs text-cream/80 mb-1.5">開催日時</label>
+<input type="text" id="form-date" value="12月14日(月) 11:00〜13:30" oninput="updateLivePreview()" required class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></div>
+<div><label class="block text-xs text-cream/80 mb-1.5">受講料金（税込）</label>
+<input type="number" id="form-price" value="8800" oninput="updateLivePreview()" required class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></div>
+<div><label class="block text-xs text-cream/80 mb-1.5">募集定員（名）</label>
+<input type="number" id="form-seats" value="6" min="1" max="20" oninput="updateLivePreview()" required class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></div>
+</div>
+<div><label class="block text-xs text-cream/80 mb-1.5">レッスン内容・アピールポイント</label>
+<textarea id="form-desc" rows="3" required class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold">夜営業のみの隠れ家ビストロの業務用オーブンを使用し、グルテンフリーの国産米粉で作る濃厚なかぼちゃタルトを焼き上げます。試食時には特製ハーブティー付き。</textarea></div>
+<div><label class="block text-xs text-cream/80 mb-1.5">キャンセル規定</label>
+<input type="text" id="form-cancel" value="開催3日前まで無料 / 前日・当日は100%" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></div>
+<div>
+<div class="flex items-center justify-between mb-1.5"><label class="block text-xs text-cream/80">写真（最大5枚）</label><span id="lesson-count" class="text-[11px] text-gold">0 / 5</span></div>
+<label class="flex items-center justify-center gap-2 w-full bg-obsidian text-cream/80 text-xs px-3.5 py-3 rounded-xl border border-dashed border-gold/40 cursor-pointer hover:border-gold">📷 写真を選択（店内・厨房・完成イメージなど）
+<input type="file" accept="image/*" multiple class="hidden" onchange="onPhotos('lesson',this)"></label>
+<div id="lesson-thumbs" class="flex flex-wrap gap-2 mt-2"></div>
+</div>
+<div class="bg-obsidian/70 gold-border rounded-xl p-4 space-y-3">
+<div class="flex items-center justify-between gap-3"><p class="text-xs text-cream/80 leading-relaxed">公開前にAIが誤字脱字・表現を校正します。</p>
+<button type="button" id="btn-proof" onclick="runProofread()" class="shrink-0 px-4 py-2 bg-gold/15 hover:bg-gold hover:text-obsidian text-gold text-xs rounded-lg transition font-semibold">✦ AIで校正する</button></div>
+<div id="proof-result"></div>
+</div>
+<div class="pt-2 flex flex-col sm:flex-row gap-3">
+<button type="submit" class="flex-1 py-3.5 bg-gold hover:bg-gold/90 text-obsidian font-semibold text-sm rounded-xl transition tracking-wider shadow-lg">この内容でサイトに公開する</button>
+</div>
+</form>
+
+<div class="lg:col-span-5 flex flex-col items-center">
+<p class="text-xs text-gold tracking-widest mb-3">✦ Instagram告知用カード 自動プレビュー</p>
+<div class="w-full max-w-[360px] aspect-[4/5] rounded-2xl bg-[#1E1410] gold-border-strong p-7 flex flex-col justify-between relative overflow-hidden shadow-2xl">
+<svg viewBox="0 0 320 400" class="absolute inset-0 w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+<rect width="320" height="400" fill="#231610"/>
+<circle cx="120" cy="145" r="102" fill="#141414" stroke="#2D2D2D" stroke-width="1.5"/>
+<path d="M115 78 L185 138 L98 182 Z" fill="#C97A2B"/>
+<path d="M115 112 C105 112, 102 130, 120 133 C138 136, 150 128, 142 116 Z" fill="#FAF7F2"/>
+<circle cx="275" cy="285" r="85" fill="#141414" stroke="#2D2D2D" stroke-width="1.5"/>
+<path d="M235 250 L295 275 L250 325 Z" fill="#B86B22"/>
+<path d="M255 100 Q290 85 300 120 Q270 135 255 100 Z" fill="#78472A" opacity="0.8"/>
+</svg>
+<div class="relative z-10 flex justify-between items-center text-[10px] text-cream/80 tracking-widest">
+<span class="bg-obsidian/70 px-2.5 py-1 rounded gold-border" id="prev-venue-badge">恵比寿</span>
+<span class="bg-obsidian/70 px-2.5 py-1 rounded gold-border" id="prev-date-badge">12月14日(月)</span>
+</div>
+<div class="relative z-10 text-center my-auto pt-12">
+<p class="font-script text-5xl text-cream drop-shadow-md">Special</p>
+<p id="prev-en-sub" class="font-serifEn text-2xl tracking-[0.28em] text-cream uppercase mt-1 drop-shadow">AUTUMN RECIPE</p>
+<div class="w-12 h-[1px] bg-gold mx-auto my-3"></div>
+<p id="prev-title" class="text-base sm:text-lg font-normal text-cream leading-relaxed tracking-wider drop-shadow"></p>
+</div>
+<div class="relative z-10 text-center bg-obsidian/80 backdrop-blur-sm py-2.5 px-3 rounded-xl gold-border">
+<p id="prev-instructor" class="text-xs text-gold"></p>
+<p id="prev-price" class="text-[11px] text-cream/80 mt-0.5"></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<!-- MODAL 1 -->
+<div id="lesson-modal" onclick="if(event.target===this)closeModal('lesson-modal')" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div class="bg-espresso gold-border-strong rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl my-8 fade-in">
+<div class="flex items-center justify-between px-6 py-4 border-b border-gold/20 bg-obsidian">
+<span id="modal-genre" class="text-xs text-gold tracking-widest">ジャンル</span>
+<button onclick="closeModal('lesson-modal')" class="text-cream/70 hover:text-gold text-xl leading-none p-1" aria-label="閉じる">&times;</button>
+</div>
+<div class="p-6 sm:p-8 space-y-6 max-h-[82vh] overflow-y-auto">
+<div><h3 id="modal-title" class="text-xl sm:text-2xl font-normal text-cream leading-snug"></h3>
+<p id="modal-venue" class="text-xs sm:text-sm text-gold mt-2 flex items-center gap-1.5"></p></div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-3 bg-obsidian/80 p-4 rounded-xl gold-border text-xs">
+<div><span class="text-cream/50 block">開催日時</span><span id="modal-date" class="text-cream font-semibold mt-1 block"></span></div>
+<div><span class="text-cream/50 block">受講料金</span><span id="modal-price" class="text-gold font-semibold mt-1 block"></span></div>
+<div class="col-span-2 sm:col-span-1"><span class="text-cream/50 block">残席状況</span><span id="modal-seats" class="text-cream font-semibold mt-1 block"></span></div>
+</div>
+<div id="modal-photos" class="flex gap-2 overflow-x-auto"></div>
+<div class="space-y-2"><h4 class="text-xs text-gold tracking-widest uppercase">Lesson Details / 講座内容</h4>
+<p id="modal-desc" class="text-sm text-cream/85 leading-relaxed"></p></div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs bg-mocha/50 p-4 rounded-xl gold-border">
+<div><span class="text-gold block mb-1">✦ 担当講師プロフィール</span><p id="modal-instructor" class="text-cream/85 leading-relaxed"></p></div>
+<div><span class="text-gold block mb-1">✦ 開催店舗の設備・持ち物</span><p id="modal-equipment" class="text-cream/85 leading-relaxed"></p></div>
+</div>
+<p class="text-[11px] text-cream/60 leading-relaxed">✦ キャンセル規定：<span id="modal-cancel"></span></p>
+<form onsubmit="submitGuestBooking(event)" class="border-t border-gold/20 pt-5 space-y-4">
+<h4 class="text-sm font-semibold text-gold">このレッスンに応募・予約する</h4>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div><label class="block text-[11px] text-cream/75 mb-1">お名前（フルネーム）</label>
+<input type="text" id="guest-name" required placeholder="例：山田 花子" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2 rounded-lg gold-border focus:outline-none focus:border-gold"></div>
+<div><label class="block text-[11px] text-cream/75 mb-1">メールアドレス</label>
+<input type="email" id="guest-email" required placeholder="hanako@example.com" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2 rounded-lg gold-border focus:outline-none focus:border-gold"></div>
+</div>
+<div class="grid grid-cols-3 gap-3">
+<div><label class="block text-[11px] text-cream/75 mb-1">参加人数</label>
+<select id="guest-count" class="w-full bg-obsidian text-cream text-sm px-3 py-2 rounded-lg gold-border focus:outline-none focus:border-gold"><option>1</option><option>2</option><option>3</option></select></div>
+<div class="col-span-2"><label class="block text-[11px] text-cream/75 mb-1">アレルギー等の備考</label>
+<input type="text" id="guest-note" placeholder="食物アレルギーなし" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2 rounded-lg gold-border focus:outline-none focus:border-gold"></div>
+</div>
+<button type="submit" id="btn-book-submit" class="w-full py-3.5 bg-gold hover:bg-gold/90 text-obsidian font-semibold text-sm rounded-xl transition tracking-wider">予約を確定する（現地または事前決済）</button>
+</form>
+</div>
+</div>
+</div>
+
+<!-- MODAL 2 -->
+<div id="request-modal" onclick="if(event.target===this)closeModal('request-modal')" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div class="bg-espresso gold-border-strong rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl fade-in">
+<div class="flex items-center justify-between px-6 py-4 border-b border-gold/20 bg-obsidian">
+<span class="text-xs text-gold tracking-widest">SPACE RENTAL REQUEST</span>
+<button onclick="closeModal('request-modal')" class="text-cream/70 hover:text-gold text-xl leading-none p-1" aria-label="閉じる">&times;</button>
+</div>
+<form onsubmit="submitSpaceRequest(event)" class="p-6 space-y-4">
+<div><p class="text-xs text-cream/60">開催リクエスト先レストラン</p>
+<h3 id="req-venue-name" class="text-lg font-semibold text-gold mt-0.5"></h3>
+<p id="req-venue-terms" class="text-xs text-cream/75 mt-1"></p></div>
+<div><label class="block text-xs text-cream/80 mb-1">講師名・屋号</label>
+<input type="text" required placeholder="例：米粉パン教室 Atelier Riz 佐藤" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></div>
+<div class="grid grid-cols-2 gap-3">
+<div><label class="block text-xs text-cream/80 mb-1">希望開催日</label>
+<input type="date" required value="2026-12-21" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></div>
+<div><label class="block text-xs text-cream/80 mb-1">希望時間帯</label>
+<select class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"><option>10:30 〜 14:30（4時間）</option><option>11:00 〜 15:00（4時間）</option><option>13:00 〜 16:00（3時間）</option></select></div>
+</div>
+<div><label class="block text-xs text-cream/80 mb-1">企画しているレッスン内容・使用設備</label>
+<textarea rows="3" required placeholder="例：定員6名の国産米粉フォカッチャ教室を開催希望。スチームコンベクションオーブンと作業台を使用させてください。" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></textarea></div>
+<label class="flex items-start gap-2 text-[11px] text-cream/75 leading-relaxed"><input type="checkbox" required class="mt-0.5 accent-[#C8A97E]"> 営業許可の要否を確認し、後片付け・清掃を責任をもって行います。</label>
+<button type="submit" class="w-full py-3 bg-gold hover:bg-gold/90 text-obsidian font-semibold text-sm rounded-xl transition tracking-wider">飲食店オーナーへ利用リクエストを送信</button>
+</form>
+</div>
+</div>
+
+<!-- MODAL 3：店舗登録（追加） -->
+<div id="venue-modal" onclick="if(event.target===this)closeModal('venue-modal')" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+<div class="bg-espresso gold-border-strong rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl my-8 fade-in">
+<div class="flex items-center justify-between px-6 py-4 border-b border-gold/20 bg-obsidian">
+<span class="text-xs text-gold tracking-widest">VENUE REGISTRATION</span>
+<button onclick="closeModal('venue-modal')" class="text-cream/70 hover:text-gold text-xl leading-none p-1" aria-label="閉じる">&times;</button>
+</div>
+<form onsubmit="submitVenue(event)" class="p-6 space-y-4">
+<h3 class="text-lg text-gold">昼間の空き時間を貸し出す</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div><label class="block text-xs text-cream/80 mb-1">店名</label>
+<input type="text" id="v-name" required placeholder="例：居酒屋 夜灯（よるあかり）" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></div>
+<div><label class="block text-xs text-cream/80 mb-1">業態</label>
+<select id="v-type" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"><option>居酒屋</option><option>ワインバー</option><option>ビストロ・レストラン</option><option>バー</option></select></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div><label class="block text-xs text-cream/80 mb-1">エリア</label>
+<input type="text" id="v-area" required placeholder="例：中目黒" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></div>
+<div><label class="block text-xs text-cream/80 mb-1">貸出可能な曜日・時間</label>
+<input type="text" id="v-time" required placeholder="例：火〜土 10:00〜16:00" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div><label class="block text-xs text-cream/80 mb-1">場所代</label>
+<input type="text" id="v-fee" required placeholder="例：¥3,000 / 1時間" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></div>
+<div><label class="block text-xs text-cream/80 mb-1">収容人数</label>
+<input type="text" id="v-cap" required placeholder="例：着席 8名" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></div>
+</div>
+<div><label class="block text-xs text-cream/80 mb-1">設備（読点「、」区切り）</label>
+<input type="text" id="v-specs" required placeholder="例：業務用オーブン、ガスコンロ 3口、食洗機" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></div>
+<div><label class="block text-xs text-cream/80 mb-1">お店の紹介・貸出ルール</label>
+<textarea id="v-note" rows="2" required placeholder="例：カウンター越しに手元が見やすい造りです。火気使用OK、後片付けのご協力をお願いします。" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></textarea></div>
+<div>
+<div class="flex items-center justify-between mb-1.5"><label class="block text-xs text-cream/80">写真（最大5枚）</label><span id="venue-count" class="text-[11px] text-gold">0 / 5</span></div>
+<label class="flex items-center justify-center gap-2 w-full bg-obsidian text-cream/80 text-xs px-3.5 py-3 rounded-xl border border-dashed border-gold/40 cursor-pointer hover:border-gold">📷 写真を選択（店内・厨房・完成イメージなど）
+<input type="file" accept="image/*" multiple class="hidden" onchange="onPhotos('venue',this)"></label>
+<div id="venue-thumbs" class="flex flex-wrap gap-2 mt-2"></div>
+</div>
+<div><label class="block text-xs text-cream/80 mb-1">オーナー連絡先メールアドレス</label>
+<input type="email" id="v-email" required placeholder="owner@example.com" class="w-full bg-obsidian text-cream text-sm px-3.5 py-2.5 rounded-xl gold-border focus:outline-none focus:border-gold"></div>
+<div class="bg-obsidian/70 gold-border rounded-xl p-4">
+<label class="block text-xs text-gold mb-1">飲食店営業許可証（運営へメール送信）</label>
+<p class="text-[11px] text-cream/65 leading-relaxed mb-2">許可証のPDFまたは写真（5MBまで）を添付してください。運営の確認専用で、サイトには公開されません。確認後に「運営確認中」表示が外れます。</p>
+<input type="file" id="v-permit" accept="application/pdf,image/*" required class="w-full text-xs text-cream/80 file:mr-3 file:px-3 file:py-1.5 file:rounded-lg file:border-0 file:bg-gold file:text-obsidian file:text-xs file:font-semibold">
+</div>
+<label class="flex items-start gap-2 text-[11px] text-cream/75 leading-relaxed"><input type="checkbox" required class="mt-0.5 accent-[#C8A97E]"> 飲食店営業許可を取得しており、施設の貸出が賃貸契約上問題ないことを確認しました。</label>
+<button type="submit" class="w-full py-3 bg-gold hover:bg-gold/90 text-obsidian font-semibold text-sm rounded-xl transition tracking-wider">この内容で店舗を掲載する</button>
+</form>
+</div>
+</div>
+
+<footer class="border-t border-gold/20 bg-obsidian py-8 px-4 text-center text-xs text-cream/50">
+<p class="font-serifEn text-base tracking-[0.2em] text-gold/80 mb-2">NOCTURNE TABLE</p>
+<p>夜営業レストランの昼間空き時間 × 料理・米粉パン・ワイン講師 マッチングプラットフォーム（モックアップ）</p>
+</footer>
+
+<script>
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lessonsData=[
+{id:1,area:'恵比寿',genre:'米粉パン・スイーツ',title:'【恵比寿】隠れ家ビストロの厨房で作る、季節のかぼちゃと米粉のタルト',venue:'Bistro Nuit（ビストロ・ニュイ）｜恵比寿駅 徒歩4分',instructor:'白石 栞（米粉パティシエ・製菓衛生師）',date:'12月12日(土) 11:00〜13:30',price:8800,seatsLeft:2,seatsTotal:6,desc:'夜のみ営業する大人シックな隠れ家ビストロのキッチンを貸し切り、北海道産かぼちゃと国産ミズホチカラ米粉を使った濃厚タルトを作ります。黒皿への美しい盛り付けと写真撮影タイム付き。',equipment:'業務用コンベクションオーブン完備 / エプロン・お持ち帰り箱ご用意あり',cancel:'開催3日前まで無料 / 前日・当日は100%',artType:'tart'},
+{id:2,area:'神楽坂',genre:'ワイン・ペアリング',title:'【神楽坂】老舗ワインバーの昼下がり、自然派ワインとチーズのペアリング講座',venue:'Cave de Lumière（カーヴ・ド・リュミエール）｜神楽坂駅 徒歩3分',instructor:'桐生 健太（J.S.A.認定ソムリエ）',date:'12月13日(日) 13:30〜15:30',price:9500,seatsLeft:3,seatsTotal:8,desc:'石畳の路地裏に佇むワインバーの重厚なカウンターで、厳選したフランス・日本の自然派ワイン5種と熟成チーズの相性を学びます。夜の営業で使える特別割引チケット特典付き。',equipment:'リーデル製ワイングラス完備 / 筆記用具のみご持参ください',cancel:'開催3日前まで無料 / 前日・当日は100%',artType:'wine'},
+{id:3,area:'代官山',genre:'米粉パン・スイーツ',title:'【代官山】薪火イタリアンのキッチンで学ぶ、国産米粉のフォカッチャ＆発酵レッスン',venue:'L’Atelier Feu（ラトリエ・フー）｜代官山駅 徒歩5分',instructor:'長谷川 凛（グルテンフリーパン研究家）',date:'12月16日(水) 10:30〜13:00',price:7800,seatsLeft:4,seatsTotal:6,desc:'外はカリッと、中は驚くほどもちもちに焼き上げる米粉フォカッチャを一人2本成形から体験。焼き上がり後はレストラン特製オリーブオイルと季節のスープと共にご試食いただけます。',equipment:'業務用発酵器・大理石作業台使用 / エプロンをご持参ください',cancel:'開催3日前まで無料 / 前日・当日は100%',artType:'bread'}
+];
+const restaurantsData=[
+{name:'Bistro Nuit（ビストロ・ニュイ）',area:'恵比寿',nightHours:'通常営業 18:00〜24:00',availableTime:'火〜日 10:00〜15:30 貸出可',capacity:'着席 8名（キッチン作業 6名まで）',fee:'¥3,500 / 1時間（または受講料売上の20%シェア）',specs:['スチームコンベクションオーブン','IHコンロ 3口','大理石カウンター','冷蔵・冷凍庫スペース','食器・カトラリー貸出可'],note:'黒を基調とした落ち着いた内装で、お菓子・パン教室の撮影映えが抜群です。夜のディナー割引券の配布歓迎。'},
+{name:'Cave de Lumière（カーヴ・ド・リュミエール）',area:'神楽坂',nightHours:'通常営業 17:30〜23:30',availableTime:'月〜日 11:00〜16:00 貸出可',capacity:'カウンター 10席',fee:'¥4,000 / 1時間',specs:['ワインセラー温度管理可','高級ワイングラス 30脚','業務用食洗機','IH調理器 2口','プロジェクター完備'],note:'ワイン講座・日本酒テイスティング・紅茶教室などに最適。火を使わない軽食ペアリングも可能です。'},
+{name:'L’Atelier Feu（ラトリエ・フー）',area:'代官山',nightHours:'通常営業 18:00〜23:00',availableTime:'水・木・土・日 10:00〜15:00 貸出可',capacity:'アイランドキッチン囲み 8名',fee:'¥4,500 / 1時間',specs:['大型アイランドキッチン','ガスコンロ 4口','業務用オーブン 2段','ミキサー・発酵スペース','自然光が入るテラス併設'],note:'アイランドキッチンを囲んで講師の手元を見せやすいため、料理教室やパン教室に人気の店舗です。'}
+];
+let currentSelectedLessonId=null;
+
+function getLessonArtwork(type){
+if(type==='wine')return `<svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="240" fill="#1C1311"/><circle cx="310" cy="60" r="90" fill="#3B181E" opacity="0.5"/><path d="M165 45 L235 45 L228 105 C225 130 175 130 172 105 Z" fill="none" stroke="#C8A97E" stroke-width="1.5"/><path d="M173 88 L227 88 L225 105 C222 126 178 126 175 105 Z" fill="#6E1E2A"/><line x1="200" y1="125" x2="200" y2="195" stroke="#C8A97E" stroke-width="1.5"/><ellipse cx="200" cy="195" rx="32" ry="6" fill="none" stroke="#C8A97E" stroke-width="1.5"/><circle cx="115" cy="175" r="38" fill="#121212" stroke="#2C2C2C"/><path d="M98 175 L128 162 L132 185 Z" fill="#E3C58E"/></svg>`;
+if(type==='bread')return `<svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="240" fill="#211813"/><ellipse cx="200" cy="130" rx="115" ry="75" fill="#141414" stroke="#332B26" stroke-width="1.5"/><ellipse cx="200" cy="126" rx="78" ry="48" fill="#B87B3E"/><path d="M155 115 Q175 105 185 125 M195 110 Q215 100 225 120 M175 138 Q195 130 205 148" stroke="#6E3F18" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="180" cy="122" r="3" fill="#4A5D3F"/><circle cx="215" cy="132" r="3" fill="#4A5D3F"/></svg>`;
+return `<svg viewBox="0 0 400 240" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg"><rect width="400" height="240" fill="#231610"/><circle cx="185" cy="122" r="88" fill="#141414" stroke="#2E2E2E" stroke-width="1.5"/><path d="M175 68 L235 120 L158 156 Z" fill="#C97A2B"/><path d="M175 98 C166 98, 163 114, 180 117 C196 120, 206 112, 198 102 Z" fill="#FAF7F2"/><path d="M295 85 Q325 72 335 102 Q310 115 295 85 Z" fill="#7D4E2D" opacity="0.85"/></svg>`;
+}
+
+function renderLessons(list){
+const grid=document.getElementById('lessons-grid');
+document.getElementById('lesson-count').textContent=`全 ${list.length} 件のレッスンを表示中`;
+if(!list.length){grid.innerHTML=`<div class="col-span-full text-center py-12 bg-espresso rounded-2xl gold-border text-cream/70 text-sm">条件に一致するレッスンが現在ありません。フィルターを変更してお試しください。</div>`;return;}
+grid.innerHTML=list.map(l=>`
+<article onclick="openLessonModal(${l.id})" class="group cursor-pointer bg-espresso rounded-2xl gold-border hover:border-gold/70 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-xl">
+<div>
+<div class="relative h-48 overflow-hidden bg-obsidian">${l.photos&&l.photos[0]?`<img src="${l.photos[0]}" alt="" class="w-full h-full object-cover">`:getLessonArtwork(l.artType)}
+<div class="absolute top-3 left-3 flex gap-1.5">
+<span class="bg-obsidian/85 backdrop-blur-sm text-gold text-[10px] px-2.5 py-1 rounded-full gold-border tracking-wider">${e(l.area)}</span>
+<span class="bg-obsidian/85 backdrop-blur-sm text-cream/90 text-[10px] px-2.5 py-1 rounded-full gold-border">${e(l.genre)}</span></div>
+<div class="absolute bottom-3 right-3"><span class="bg-obsidian/90 text-cream text-[11px] px-2.5 py-1 rounded-lg gold-border">${l.seatsLeft<=0?'<strong class="text-gold">満席</strong>':`残席 <strong class="text-gold">${l.seatsLeft}</strong> / ${l.seatsTotal}名`}</span></div>
+</div>
+<div class="p-5 space-y-3">
+<p class="text-[11px] text-gold tracking-wider truncate">📍 ${e(l.venue)}</p>
+<h3 class="text-base font-normal text-cream group-hover:text-gold transition leading-relaxed line-clamp-2">${e(l.title)}</h3>
+<p class="text-xs text-cream/65 leading-relaxed line-clamp-2">${e(l.desc)}</p>
+</div></div>
+<div class="px-5 py-4 border-t border-gold/15 bg-obsidian/40 flex items-center justify-between">
+<div><span class="block text-[10px] text-cream/55">${e(l.date)}</span>
+<span class="text-sm font-semibold text-gold">¥${l.price.toLocaleString()} <span class="text-[10px] font-normal text-cream/60">（税込）</span></span></div>
+<span class="text-xs px-3.5 py-2 rounded-lg bg-gold/15 text-gold group-hover:bg-gold group-hover:text-obsidian transition font-semibold">詳細・応募 →</span>
+</div>
+</article>`).join('');
+}
+
+function filterLessons(){
+const a=document.getElementById('filter-area').value,g=document.getElementById('filter-genre').value;
+renderLessons(lessonsData.filter(i=>(a==='all'||i.area===a)&&(g==='all'||i.genre===g)));
+}
+
+function renderRestaurants(){
+document.getElementById('restaurants-list').innerHTML=restaurantsData.map((r,i)=>`
+<div class="bg-espresso rounded-2xl gold-border p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-lg">
+<div class="space-y-3 flex-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="bg-gold text-obsidian text-xs font-semibold px-3 py-0.5 rounded-full">${e(r.area)}</span>${r.pending?'<span class="text-xs text-gold px-3 py-0.5 rounded-full gold-border-strong">運営確認中</span>':''}
+<span class="text-xs text-cream/60">${e(r.nightHours)}</span>
+<span class="text-xs bg-obsidian text-gold px-3 py-0.5 rounded-full gold-border">⏰ ${e(r.availableTime)}</span></div>
+<h3 class="text-xl font-normal text-cream">${e(r.name)}</h3>
+<p class="text-xs sm:text-sm text-cream/75 leading-relaxed">${e(r.note)}</p>
+${r.photos&&r.photos.length?`<div class="flex gap-2 overflow-x-auto">${r.photos.map(p=>`<img src="${p}" alt="" class="h-24 w-32 object-cover rounded-lg gold-border shrink-0">`).join('')}</div>`:''}
+<div class="flex flex-wrap gap-2 pt-1">${r.specs.map(s=>`<span class="text-[11px] bg-obsidian/80 text-cream/85 px-2.5 py-1 rounded-md gold-border">✓ ${e(s)}</span>`).join('')}</div>
+</div>
+<div class="lg:w-72 bg-obsidian/70 p-4 rounded-xl gold-border space-y-3 shrink-0">
+<div><span class="text-[10px] text-cream/50 block">利用条件・場所代目安</span><span class="text-sm font-semibold text-gold">${e(r.fee)}</span></div>
+<div><span class="text-[10px] text-cream/50 block">収容人数目安</span><span class="text-xs text-cream">${e(r.capacity)}</span></div>
+<button onclick="openRequestModal(${i})" class="w-full py-2.5 bg-gold hover:bg-gold/90 text-obsidian font-semibold text-xs rounded-lg transition tracking-wider">この店舗で開催リクエストを送る</button>
+</div>
+</div>`).join('');
+}
+
+function addAreaOption(area){
+const f=document.getElementById('filter-area');
+if(![...f.options].some(o=>o.value===area)){const o=document.createElement('option');o.value=o.textContent=area;f.appendChild(o);}
+}
+function syncVenueSelect(){
+const s=document.getElementById('form-venue'),cur=s.value;
+s.innerHTML=restaurantsData.map(r=>{const v=`${r.area}｜${r.name}`;return `<option value="${e(v)}">${e(r.area)}｜${e(r.name.split('（')[0])}</option>`;}).join('');
+if(cur)s.value=cur;
+}
+
+const API_BASE='';
+let lessonPhotos=[],venuePhotos=[],proofData=null;
+function resizeImg(f){return new Promise(res=>{const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const k=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*k;c.height=img.height*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.8));};img.onerror=()=>res(null);img.src=u;});}
+async function onPhotos(kind,input){
+const arr=kind==='lesson'?lessonPhotos:venuePhotos;
+for(const f of [...input.files]){
+if(arr.length>=5){showToast('写真は5枚までです','追加するには、既存の写真を×で削除してください。');break;}
+if(!f.type.startsWith('image/'))continue;
+const d=await resizeImg(f);if(d)arr.push(d);
+}
+input.value='';renderThumbs(kind);
+}
+function removePhoto(kind,i){(kind==='lesson'?lessonPhotos:venuePhotos).splice(i,1);renderThumbs(kind);}
+function renderThumbs(kind){
+const arr=kind==='lesson'?lessonPhotos:venuePhotos;
+document.getElementById(kind+'-thumbs').innerHTML=arr.map((p,i)=>`<div class="relative w-16 h-16"><img src="${p}" alt="" class="w-16 h-16 object-cover rounded-lg gold-border"><button type="button" onclick="removePhoto('${kind}',${i})" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-obsidian gold-border text-gold text-xs leading-none" aria-label="削除">&times;</button></div>`).join('');
+document.getElementById(kind+'-count').textContent=`${arr.length} / 5`;
+}
+async function runProofread(){
+const g=id=>document.getElementById(id).value,box=document.getElementById('proof-result'),btn=document.getElementById('btn-proof');
+btn.disabled=true;btn.textContent='AIが校正中…';
+try{
+const r=await fetch(API_BASE+'/api/proofread',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:g('form-title'),desc:g('form-desc'),cancel:g('form-cancel')})});
+if(!r.ok)throw new Error(r.status);
+proofData=await r.json();
+const row=(l,t)=>`<div><span class="text-[10px] text-gold">${l}</span><p class="text-xs text-cream/90 leading-relaxed">${e(t)}</p></div>`;
+box.innerHTML=`<div class="space-y-2 bg-espresso rounded-lg p-3 gold-border">${row('タイトル',proofData.title)}${row('内容',proofData.desc)}${row('キャンセル規定',proofData.cancel)}
+${(proofData.notes||[]).length?`<ul class="list-disc pl-4 text-[11px] text-cream/60 space-y-0.5">${proofData.notes.map(n=>`<li>${e(n)}</li>`).join('')}</ul>`:''}
+<button type="button" onclick="applyProof()" class="px-4 py-2 bg-gold text-obsidian text-xs font-semibold rounded-lg">この校正内容を反映する</button></div>`;
+}catch(err){box.innerHTML='<p class="text-xs text-cream/70">AI校正に接続できませんでした。サイトをCloudflare Workerで公開すると利用できます（プレビューでは動作しません）。</p>';}
+btn.disabled=false;btn.textContent='✦ AIで校正する';
+}
+function applyProof(){
+if(!proofData)return;
+document.getElementById('form-title').value=proofData.title;document.getElementById('form-desc').value=proofData.desc;document.getElementById('form-cancel').value=proofData.cancel;
+updateLivePreview();document.getElementById('proof-result').innerHTML='<p class="text-xs text-gold">✦ 反映しました</p>';
+}
+
+function switchRole(role){
+['guest','instructor','owner'].forEach(r=>{
+document.getElementById(`view-${r}`).classList.add('hidden');
+const t=document.getElementById(`tab-${r}`);
+t.classList.remove('bg-gold','text-obsidian','font-semibold');t.classList.add('text-cream/75');
+});
+document.getElementById(`view-${role}`).classList.remove('hidden');
+const a=document.getElementById(`tab-${role}`);
+a.classList.add('bg-gold','text-obsidian','font-semibold');a.classList.remove('text-cream/75');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function openLessonModal(id){
+const l=lessonsData.find(x=>x.id===id);if(!l)return;
+currentSelectedLessonId=id;
+const set=(k,v)=>document.getElementById(k).textContent=v;
+set('modal-genre',`${l.area} ｜ ${l.genre}`);set('modal-title',l.title);set('modal-venue',`開催場所：${l.venue}`);
+set('modal-date',l.date);set('modal-price',`¥${l.price.toLocaleString()}（税込）`);
+set('modal-seats',l.seatsLeft<=0?'満席':`残り ${l.seatsLeft} 席（定員 ${l.seatsTotal}名）`);
+set('modal-desc',l.desc);document.getElementById('modal-photos').innerHTML=(l.photos||[]).map(p=>`<img src="${p}" alt="" class="h-28 w-40 object-cover rounded-lg gold-border shrink-0">`).join('');set('modal-instructor',l.instructor);set('modal-equipment',l.equipment);set('modal-cancel',l.cancel||'開催3日前まで無料');
+const b=document.getElementById('btn-book-submit');
+if(l.seatsLeft<=0){b.disabled=true;b.textContent='満席となりました';b.classList.add('opacity-50','cursor-not-allowed');}
+else{b.disabled=false;b.textContent='この内容で予約・応募を確定する';b.classList.remove('opacity-50','cursor-not-allowed');}
+document.getElementById('lesson-modal').classList.remove('hidden');
+}
+function closeModal(id){document.getElementById(id).classList.add('hidden');}
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')['lesson-modal','request-modal','venue-modal'].forEach(closeModal);});
+
+function submitGuestBooking(ev){
+ev.preventDefault();
+const l=lessonsData.find(x=>x.id===currentSelectedLessonId);
+const name=document.getElementById('guest-name').value;
+const n=Number(document.getElementById('guest-count').value)||1;
+if(l){
+if(l.seatsLeft<n){showToast('残席が足りません',`残り ${l.seatsLeft} 席です。人数を調整してください。`);return;}
+l.seatsLeft-=n;filterLessons();
+}
+closeModal('lesson-modal');ev.target.reset();
+showToast('ご予約・ご応募を受け付けました',`${name}様、ありがとうございます。開催店舗の案内メールをお送りしました。`);
+}
+
+function openRequestModal(i){
+const r=restaurantsData[i];
+document.getElementById('req-venue-name').textContent=r.name;
+document.getElementById('req-venue-terms').textContent=`${r.availableTime} / ${r.fee}`;
+document.getElementById('request-modal').classList.remove('hidden');
+}
+function submitSpaceRequest(ev){
+ev.preventDefault();
+const n=document.getElementById('req-venue-name').textContent;
+closeModal('request-modal');ev.target.reset();
+showToast('開催リクエストを送信しました',`${n}のオーナーへ利用申請を通知しました。承認後すぐに募集ページを公開できます。`);
+}
+
+function openVenueModal(){document.getElementById('venue-modal').classList.remove('hidden');}
+async function submitVenue(ev){
+ev.preventDefault();
+const f=ev.target,v=id=>document.getElementById(id).value.trim();
+const file=document.getElementById('v-permit').files[0];
+if(!file)return;
+if(file.size>5*1024*1024){showToast('ファイルが大きすぎます','5MB以下のPDFまたは画像をご用意ください。');return;}
+const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='送信中…';
+const area=v('v-area'),type=v('v-type');
+const fd=new FormData();fd.append('shop',v('v-name'));fd.append('area',area);fd.append('email',v('v-email'));fd.append('permit',file);
+let demo=false;
+try{const r=await fetch(API_BASE+'/api/permit',{method:'POST',body:fd});
+if(r.status===404)demo=true;else if(!r.ok){throw new Error(r.status);}}
+catch(err){if(err instanceof TypeError)demo=true;else{showToast('送信に失敗しました','時間をおいてもう一度お試しください。');btn.disabled=false;btn.textContent='この内容で店舗を掲載する';return;}}
+restaurantsData.unshift({name:`${v('v-name')}（${type}）`,area,nightHours:'夜間営業',availableTime:`${v('v-time')} 貸出可`,capacity:v('v-cap'),fee:v('v-fee'),specs:v('v-specs').split(/[、,，]/).map(x=>x.trim()).filter(Boolean),note:v('v-note'),photos:[...venuePhotos],pending:true});
+addAreaOption(area);renderRestaurants();syncVenueSelect();
+venuePhotos=[];renderThumbs('venue');
+closeModal('venue-modal');f.reset();btn.disabled=false;btn.textContent='この内容で店舗を掲載する';
+showToast('店舗を掲載しました',demo?'デモ表示のため許可証は送信されていません（Worker接続後に運営へメール送信されます）。':'許可証を運営へ送信しました。確認が完了するまで「運営確認中」と表示されます。');
+}
+
+function updateLivePreview(){
+const venueRaw=document.getElementById('form-venue').value;
+const area=venueRaw.split('｜')[0]||'恵比寿';
+const g=id=>document.getElementById(id).value;
+const price=Number(g('form-price')||0).toLocaleString();
+document.getElementById('prev-venue-badge').textContent=area;
+document.getElementById('prev-date-badge').textContent=(g('form-date')||'日程調整中').split(' ')[0];
+document.getElementById('prev-en-sub').textContent=g('form-en-sub')||'SPECIAL LESSON';
+document.getElementById('prev-title').textContent=g('form-title')||'タイトル未入力';
+document.getElementById('prev-instructor').textContent=`講師：${g('form-instructor')||'講師名'}`;
+document.getElementById('prev-price').textContent=`参加費 ¥${price}（税込） / 定員 ${g('form-seats')||6}名`;
+}
+
+function publishNewLesson(ev){
+ev.preventDefault();
+const g=id=>document.getElementById(id).value;
+const venueRaw=g('form-venue'),area=venueRaw.split('｜')[0],genre=g('form-genre'),seats=Number(g('form-seats'));
+const r=restaurantsData.find(x=>`${x.area}｜${x.name}`===venueRaw);
+lessonsData.unshift({id:Date.now(),area,genre,title:`【${area}】${g('form-title')}`,venue:venueRaw.replace('｜','｜'),instructor:g('form-instructor'),date:g('form-date'),price:Number(g('form-price')),seatsLeft:seats,seatsTotal:seats,desc:g('form-desc'),equipment:r?r.specs.join(' / '):'提携レストラン業務用キッチン設備一式完備',cancel:g('form-cancel'),photos:[...lessonPhotos],artType:genre.includes('ワイン')?'wine':(genre.includes('料理')?'bread':'tart')});
+addAreaOption(area);
+document.getElementById('filter-area').value='all';document.getElementById('filter-genre').value='all';
+renderLessons(lessonsData);lessonPhotos=[];renderThumbs('lesson');document.getElementById('proof-result').innerHTML='';switchRole('guest');
+showToast('新規レッスンを公開しました','お客様向け「レッスンを探す」一覧の先頭に掲載されました。');
+}
+
+function showToast(t,m){
+const el=document.getElementById('toast');
+document.getElementById('toast-title').textContent=t;document.getElementById('toast-message').textContent=m;
+el.classList.remove('hidden');clearTimeout(window._tt);
+window._tt=setTimeout(()=>el.classList.add('hidden'),4500);
+}
+
+window.addEventListener('DOMContentLoaded',()=>{renderLessons(lessonsData);renderRestaurants();syncVenueSelect();updateLivePreview();});
+</script>
+</body>
+</html>
